@@ -14,8 +14,8 @@
 <meta property="og:image:alt" content="山行记 · 松林、雪峰与徒步者">
 <link rel="icon" href="assets/brand.svg" type="image/svg+xml">
 <link rel="preload" href="assets/hero.webp" as="image">
-<link rel="stylesheet" href="style.css">
-<script src="app.js" defer></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script src="app.js?v=2" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
@@ -123,13 +123,13 @@
   <h2>从驾驶舱到城市路口</h2>
   <div class="works">
    <article>
-    <a class="poster" href="assets/dms.mp4" data-movie="dms" aria-label="观看驾驶员状态监测与预警系统功能导览"><img src="assets/dms.webp" alt="驾驶员监测主界面" loading="lazy" width="1376" height="774"><span><svg class="icon"><use href="#play"/></svg>00:22</span></a>
+    <a class="poster" href="assets/dms.mp4?v=2" data-movie="dms" aria-label="观看驾驶员状态监测与预警系统功能导览"><img src="assets/dms.webp" alt="驾驶员监测主界面" loading="lazy" width="1376" height="774"><span><svg class="icon"><use href="#play"/></svg>00:22</span></a>
     <div class="type">02　/　计算机视觉</div>
     <h3>驾驶员状态监测与预警系统</h3>
     <p>从摄像头或本地视频识别持续闭眼、分心和安全带状态。以转头为例，系统根据动作持续时间分级提醒，事后可以回看事件记录。</p>
    </article>
    <article>
-    <a class="poster" href="assets/junction.mp4" data-movie="junction" aria-label="观看重庆黄桷湾立交仿真实录"><img src="assets/junction.webp" alt="黄桷湾立交仿真中两辆车在路口交会" loading="lazy" width="1440" height="810"><span><svg class="icon"><use href="#play"/></svg>00:22</span></a>
+    <a class="poster" href="assets/junction.mp4?v=2" data-movie="junction" aria-label="观看重庆黄桷湾立交仿真实录"><img src="assets/junction.webp" alt="黄桷湾立交仿真中两辆车在路口交会" loading="lazy" width="1440" height="810"><span><svg class="icon"><use href="#play"/></svg>00:22</span></a>
     <div class="type">03　/　交通仿真</div>
     <h3>重庆黄桷湾立交仿真</h3>
     <p>在 PreScan 与 Simulink 联合仿真中，两辆车用前视相机统计行人和路灯。即使是绿灯，车辆也会停下等行人走过斑马线，再重新起步。</p>
@@ -138,6 +138,6 @@
  </section>
 </main>
 <footer class="wrap"><span>© 2026 voyage-rui</span><a href="https://github.com/voyage-rui/portfolio" target="_blank" rel="noopener">作品集仓库 <svg class="icon"><use href="#out"/></svg></a><a href="#top">回到顶部 ↑</a></footer>
-<dialog aria-labelledby="media-title"><div class="media-head"><span id="media-title"></span><button class="close" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button></div><video controls playsinline preload="none" hidden aria-label="项目演示"></video><img id="zoom" hidden alt=""></dialog>
+<dialog aria-labelledby="media-title"><div class="media-head"><span id="media-title"></span><button class="close" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button></div><video controls playsinline preload="none" hidden aria-label="项目演示"></video><div id="play-status" role="status" hidden></div><img id="zoom" hidden alt=""></dialog>
 </body>
 </html>

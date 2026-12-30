@@ -51,12 +51,26 @@ steps.forEach((el,i)=>el.onclick=()=>{
 $(".back").onclick=()=>setStep(index-1);
 $(".forward").onclick=()=>setStep(index+1);
 const box=$("dialog"),movie=$("video"),zoom=$("#zoom");
+const info=$("#play-status");
+function videoHint(msg) {
+  info.textContent=msg;
+  info.hidden=!msg;
+}
+movie.onplaying=()=>videoHint("");
+movie.oncanplay=()=>videoHint("");
+movie.onseeked=()=>videoHint("");
+movie.onwaiting=()=>{if(box.open && !movie.hidden)videoHint("正在缓冲…")};
+movie.onseeking=()=>{if(box.open && !movie.hidden)videoHint("正在加载画面…")};
+movie.onerror=()=>{if(box.open && !movie.hidden && movie.hasAttribute("src"))videoHint("播放中断，请关闭后重试。")};
 const movies={hike:"山行记 · 剑门关案例回放",dms:"驾驶员状态监测与预警 · 功能导览",junction:"重庆黄桷湾立交 · 仿真实录"};
 $$("[data-movie]").forEach(el=>el.onclick=e=>{
   if(!box.showModal || e.ctrlKey || e.metaKey || e.shiftKey)return;
   e.preventDefault();
   $("#media-title").textContent=movies[el.dataset.movie];
-  movie.hidden=false;movie.src=el.href;
+  movie.hidden=false;
+  videoHint("正在加载演示…");
+  movie.poster=el.dataset.movie==="hike"?"assets/hero.webp":"assets/"+el.dataset.movie+".webp";
+  movie.src=el.href;
   movie.setAttribute("aria-label",movies[el.dataset.movie]);
   box.showModal();
   movie.play().catch(()=>{});
@@ -74,7 +88,7 @@ box.addEventListener("click",e=>{
 });
 $(".close").onclick=()=>box.close();
 box.addEventListener("close",()=>{
-  movie.pause();movie.removeAttribute("src");movie.load();movie.hidden=true;
+  videoHint("");movie.pause();movie.removeAttribute("src");movie.load();movie.hidden=true;
   zoom.hidden=true;zoom.removeAttribute("src");
 });
 const original="从南门出发，经剑阁牌坊、姜维神像，抵达关楼。";

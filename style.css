@@ -193,3 +193,4 @@ h2,h3 {text-wrap:balance}
 @media(max-width:900px) and (min-width:761px){.land:after{background:linear-gradient(90deg,#f5f4e7 15%,#f5f4e7fc 30%,#f5f4e7cc 44%,transparent 67%)}}
 @media(max-width:760px){.process{font-size:clamp(11px,2.95vw,14px);gap:5px}.process span+span:before{margin-right:5px}.phone{touch-action:pan-y pinch-zoom}}
 @media(max-width:380px){.head{gap:6px}.head .github{padding:7px 9px;gap:5px}.logo{font-size:18px}.logo svg{width:29px}.story h2,h2{font-size:25px}.process{font-size:13px}.lead{letter-spacing:0}}
+#play-status{position:absolute;z-index:1;top:calc(50% + 22px);left:50%;translate:-50% -50%;padding:8px 15px;border-radius:12px;background:#092e29e6;pointer-events:none;font-size:14px;white-space:nowrap}
